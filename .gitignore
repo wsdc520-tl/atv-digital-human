@@ -13,7 +13,8 @@
 bin/
 gen/
 out/
-release/
+#  Uncomment the following line in case you need and you don't have the release build type files in your app
+# release/
 
 # Gradle files
 .gradle/
@@ -36,30 +37,79 @@ captures/
 
 # IntelliJ
 *.iml
-.idea/
-misc.xml
-deploymentTargetDropDown.xml
-render.experimental.xml
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/inspectionProfiles/
+.idea/libs/
+.idea/misc.xml
+# N.B_modules project specific
+.nbproject/
 
-# Manually created native libraries
-app/src/main/libs/
-
-# Keystore files
-# Uncomment the following lines if you want to exclude your keystore files
-# *.jks
-# *.keystore
-
-# External native build folder generated in Android Studio 2.2 and later
-.externalNativeBuild
+# Android gradle build cache
 .cxx/
 
-# Version control
-.svn/
+# Android Profiling
+*.hprof
 
-# OS specific
-.DS_Store
-Thumbs.db
+# Android Test App build folder
+app/build/
 
-# API keys (never commit these!)
-local.properties
-app/src/main/assets/api_keys.json
+# Android device-specific build output
+app/device_specific/
+
+# Android build server artifacts
+build-server-artifacts/
+
+# External native build folder generated during Android Studio Build
+.externalNativeBuild
+.cxx
+
+# Android Studio Incompatible Ide Fixes backup folder
+Stubs/
+
+# Library projects vendor folder
+lib-*/
+
+# Google Services (e.g. APIs or services)
+google-services.json
+
+# Keep sensitive files out of version control
+# .env
+# config/secrets.yml
+
+# Android Debug Bridge
+*.trace
+
+# Android Vitals
+*.apks
+
+# Android Studio 3.x hide unused native lib folder
+app/.externalNativeBuild
+
+# Android Studio 4.x hide generated kotlin folder
+app/generated/
+
+# Android build variants
+app/build/outputs/
+
+# Android lint
+lint-results*.html
+lint-results.xml
+lint-fix-results.xml
+
+# Android crash reports
+crash-reports/
+
+# Temporary file garbage
+*.swp
+*.swo
+*~
+
+# Android resource aliases
+alias/
+
+# Android Asset Packs
+apks/
+
+# Android Studio
+*.iws

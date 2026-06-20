@@ -1,12 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.DigitalHumanATV" parent="Theme.AppCompat.DayNight.DarkActionBar">
-        <item name="colorPrimary">@color/primary_color</item>
-        <item name="colorPrimaryDark">@color/primary_dark_color</item>
-        <item name="colorAccent">@color/accent_color</item>
-        <item name="android:windowBackground">@color/window_background</item>
+    <!-- Base application theme for TV -->
+    <style name="Theme.DigitalHumanATV" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Primary brand color -->
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryVariant">@color/primary_dark</item>
+        <item name="colorSecondary">@color/secondary</item>
+        
+        <!-- TV specific settings -->
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="android:windowFullscreen">true</item>
+        
+        <!-- Focus highlight -->
+        <item name="android:defaultFocusHighlightEnabled">true</item>
     </style>
     
-    <!-- Leanback theme -->
-    <style name="Theme.Leanback" parent="Theme.Leanback.Base" />
+    <!-- Custom style for large text (10-foot UI) -->
+    <style name="TextAppearance.TV.Large" parent="TextAppearance.MaterialComponents.Headline6">
+        <item name="android:textSize">32sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+    
+    <style name="TextAppearance.TV.Medium" parent="TextAppearance.MaterialComponents.Body1">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
 </resources>

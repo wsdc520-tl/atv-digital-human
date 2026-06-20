@@ -1,42 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Digital Human ATV</string>
-    
-    <!-- Main Screen -->
-    <string name="welcome_title">欢迎</string>
-    <string name="welcome_subtitle">您的智能数字人助手</string>
+    <string name="welcome_role">前台迎宾</string>
+    <string name="waiter_role">菜单推荐</string>
+    <string name="chef_role">厨师介绍</string>
+    <string name="booking_role">订座客服</string>
     <string name="start_conversation">开始对话</string>
-    <string name="configure_agents">配置Agent</string>
-    <string name="import_model">导入3D模型</string>
-    
-    <!-- Agent Roles -->
-    <string name="role_host">前台迎宾</string>
-    <string name="role_waiter">菜单推荐</string>
-    <string name="role_chef">厨师介绍</string>
-    <string name="role_booking">订座客服</string>
-    
-    <!-- Configuration -->
-    <string name="api_key_label">API Key</string>
-    <string name="api_key_hint">输入您的AI Agent API Key</string>
-    <string name="base_url_label">Base URL</string>
-    <string name="base_url_hint">https://your-api-endpoint.com</string>
+    <string name="clear_conversation">清空对话</string>
+    <string name="select_role">选择角色</string>
+    <string name="conversation">对话</string>
+    <string name="loading">加载中...</string>
+    <string name="network_error">网络连接失败</string>
+    <string name="api_config">API配置</string>
+    <string name="enter_api_key">请输入API Key</string>
     <string name="save">保存</string>
     <string name="cancel">取消</string>
-    
-    <!-- Dialog -->
-    <string name="loading">加载中...</string>
-    <string name="connecting">连接中...</string>
-    <string name="error_network">网络连接失败</string>
-    <string name="error_model">模型加载失败</string>
-    <string name="select_role">选择角色</string>
-    
-    <!-- Menu -->
-    <string name="menu_settings">设置</string>
-    <string name="menu_about">关于</string>
-    <string name="menu_help">帮助</string>
-    
-    <!-- About -->
-    <string name="about_app">关于 Digital Human ATV</string>
-    <string name="about_version">版本 %s</string>
-    <string name="about_desc">基于Android TV的3D虚拟数字人应用，支持多角色AI Agent交互。</string>
+    <string name="model_loading">3D模型加载中...</string>
+    <string name="avatar_placeholder">数字人形象</string>
+    <string name="restaurant_scenario">餐馆场景</string>
+    <string name="menu_recommendation">菜单推荐</string>
+    <string name="table_booking">订座服务</string>
+    <string name="chef_introduction">厨师介绍</string>
 </resources>
