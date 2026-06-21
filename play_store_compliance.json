@@ -1,0 +1,38 @@
+{
+  "build_config": {
+    "namespace": true,
+    "minSdk23": true,
+    "targetSdk35": true,
+    "compileSdk35": true,
+    "versionCode1": true,
+    "versionName1": true,
+    "minifyRelease": true,
+    "proguardRules": true
+  },
+  "manifest": {
+    "internet_permission": true,
+    "foreground_service": false,
+    "leanback_feature": false,
+    "exported_main": true,
+    "activity_action_main": true,
+    "category_leanback_launcher": true,
+    "privacy_policy_url": false,
+    "terms_of_service_url": false
+  },
+  "resources": {
+    "strings_xml_exists": true,
+    "colors_xml_exists": true,
+    "themes_xml_exists": true,
+    "mipmap_icons": true,
+    "adaptive_icon": true
+  },
+  "network_security": {
+    "config_exists": true,
+    "https_configured": false
+  },
+  "apk": {
+    "exists": true,
+    "path": "app/build/outputs/apk\\debug\\app-debug.apk",
+    "size_mb": 19.17
+  }
+}

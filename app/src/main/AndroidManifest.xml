@@ -60,6 +60,13 @@
             android:exported="false"
             android:label="3D模型查看器"
             android:screenOrientation="landscape" />
+    <!-- Privacy Policy and Terms of Service URLs for Play Store compliance -->
+    <meta-data
+        android:name="com.example.digitalhuman.privacy_policy_url"
+        android:value="https://github.com/yourusername/atv-digital-human/blob/master/PRIVACY_POLICY.md" />
+    <meta-data
+        android:name="com.example.digitalhuman.terms_of_service_url"
+        android:value="https://github.com/yourusername/atv-digital-human/blob/master/TERMS_OF_SERVICE.md" />
     </application>
 
 </manifest>
