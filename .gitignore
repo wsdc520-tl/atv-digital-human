@@ -121,3 +121,7 @@ keystore.properties
 
 # Kotlin compile cache
 .kotlin/
+
+# Build helper files
+build_release_log.txt
+build_release.py
