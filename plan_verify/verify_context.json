@@ -1,0 +1,40 @@
+{
+  "task_description": "对ATV/GTV虚拟数字人应用进行对抗性安全验证",
+  "plan_file": "D:\\Docs\\GenericAgent\\temp\\atv-digital-human\\app\\build.gradle",
+  "task_type": "code",
+  "deliverables": [
+    {
+      "type": "apk",
+      "path": "app/build/outputs/apk/debug/app-debug.apk",
+      "expected": "存在且大小合理(~19MB)"
+    },
+    {
+      "type": "source",
+      "path": "app/src/main/java/com/example/digitalhuman/",
+      "expected": "完整Kotlin源码"
+    },
+    {
+      "type": "config",
+      "path": "app/src/main/res/xml/network_security_config.xml",
+      "expected": "存在且配置正确"
+    }
+  ],
+  "required_checks": [
+    {
+      "check": "安全加固完整性",
+      "tool": "grep"
+    },
+    {
+      "check": "WebView安全配置",
+      "tool": "file_read"
+    },
+    {
+      "check": "输入验证覆盖",
+      "tool": "grep"
+    },
+    {
+      "check": "网络配置安全性",
+      "tool": "file_read"
+    }
+  ]
+}

@@ -21,6 +21,8 @@ class ModelViewerActivity : AppCompatActivity() {
         private const val TAG = "ModelViewerActivity"
     }
     
+    private lateinit var modelPath: String
+    
 
     /**
      * SECURITY: Validate intent parameters to prevent injection attacks
@@ -50,6 +52,10 @@ class ModelViewerActivity : AppCompatActivity() {
             return
         }
         Log.d(TAG, "Creating Model Viewer Activity")
+        
+        // 从intent获取模型路径
+        modelPath = intent.getStringExtra("model_path") ?: "models/default.glb"
+        modelPath = sanitizeModelPath(modelPath)
         
         // 创建WebView容器
         val webView = WebView(this).apply {
@@ -112,7 +118,8 @@ class ModelViewerActivity : AppCompatActivity() {
         // 通过postDelayed确保WebView已准备好
         postDelayed({
             // 使用JSON.stringify安全转义字符串
-            val safeJsonPath = ""$modelPath"".replace("\", "\\").replace("'", "\'")
+            val escaped = modelPath.replace("\\", "\\\\").replace("'", "\\'")
+            val safeJsonPath = "\"$escaped\""
             val jsCode = "window.loadModel($safeJsonPath);"
             evaluateJavascript(jsCode, null)
         }, 100)
@@ -124,7 +131,7 @@ class ModelViewerActivity : AppCompatActivity() {
      */
     private fun sanitizeModelPath(path: String): String {
         // 只允许字母、数字、斜杠、点、下划线、连字符
-        if (!Regex("^[a-zA-Z0-9/_\-.]+$").matches(path)) {
+        if (!Regex("^[a-zA-Z0-9/_\\-\\.]+$").matches(path)) {
             Log.e(TAG, "Unsafe model path detected: $path")
             return "models/default.glb"
         }

@@ -155,15 +155,15 @@ class ConversationFragment : Fragment() {
      */
     private fun sanitizeInput(input: String): String {
         // Remove HTML/script tags
-        var sanitized = input.replace("<[^>]*>".toRegex(), "")
+        var result = input.replace("<[^>]*>".toRegex(), "")
         
         // Remove dangerous characters
-        sanitized = sanitized.replace("[<>&"'\\]".toRegex(), "")
+        result = result.replace("""[<>&"']""".toRegex(), "")
         
         // Limit length to prevent buffer overflow
-        sanitized = sanitized.take(1000)
+        result = result.take(1000)
         
-        return sanitized.trim()
+        return result.trim()
     }
     private fun loadDefaultRole() {
         statusTextView.text = "加载角色配置..."
