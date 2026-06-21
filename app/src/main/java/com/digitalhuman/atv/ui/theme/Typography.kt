@@ -1,4 +1,4 @@
-package com.example.digitalhuman.ui.theme
+package com.digitalhuman.atv.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle

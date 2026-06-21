@@ -18,17 +18,17 @@
 -keep class com.google.android.filament.** { *; }
 
 # Keep model classes
--keep class com.example.digitalhuman.model.** { *; }
--keep class com.example.digitalhuman.agent.** { *; }
+-keep class com.digitalhuman.atv.model.** { *; }
+-keep class com.digitalhuman.atv.agent.** { *; }
 
 # Keep CryptoUtils (Keystore encryption)
--keep class com.example.digitalhuman.CryptoUtils { *; }
+-keep class com.digitalhuman.atv.CryptoUtils { *; }
 
 # Keep Compose UI components
--keep class com.example.digitalhuman.MainActivity { *; }
--keep class com.example.digitalhuman.MainScreen { *; }
--keep class com.example.digitalhuman.AgentRole { *; }
--keep class com.example.digitalhuman.ChatMessage { *; }
+-keep class com.digitalhuman.atv.MainActivity { *; }
+-keep class com.digitalhuman.atv.MainScreen { *; }
+-keep class com.digitalhuman.atv.AgentRole { *; }
+-keep class com.digitalhuman.atv.ChatMessage { *; }
 
 # Keep all @Composable functions
 -keepclassmembers class * {

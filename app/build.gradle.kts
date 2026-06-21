@@ -5,20 +5,26 @@ plugins {
 }
 
 android {
-    namespace = "com.example.digitalhuman"
+    namespace = "com.digitalhuman.atv"
     compileSdk = 35
 
     signingConfigs {
         create("release") {
-            storeFile = file("release-keystore.jks")
-            storePassword = "atvdh2026release"
-            keyAlias = "release"
-            keyPassword = "atvdh2026release"
+            val props = java.util.Properties()
+            val propsFile = rootProject.file("local.properties")
+            if (propsFile.exists()) {
+                props.load(propsFile.inputStream())
+            }
+            storeFile = file(props.getProperty("KEYSTORE_FILE", "keystore/release.jks"))
+            storePassword = props.getProperty("KEYSTORE_PASSWORD", "") as String?
+            keyAlias = props.getProperty("KEY_ALIAS", "release") as String?
+            keyPassword = props.getProperty("KEY_PASSWORD", "") as String?
         }
+    }
     }
 
     defaultConfig {
-        applicationId = "com.example.digitalhuman"
+        applicationId = "com.digitalhuman.atv"
         minSdk = 23
         targetSdk = 35
         versionCode = 1

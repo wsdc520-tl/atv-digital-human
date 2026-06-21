@@ -1,4 +1,4 @@
-package com.example.digitalhuman
+package com.digitalhuman.atv
 
 import android.content.Context
 import android.content.Intent
@@ -34,7 +34,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.digitalhuman.ui.theme.DigitalHumanATVTheme
+import com.digitalhuman.atv.ui.theme.DigitalHumanATVTheme
 
 private const val TAG = "MainActivity"
 private const val KEY_SELECTED_ROLE = "selected_role"

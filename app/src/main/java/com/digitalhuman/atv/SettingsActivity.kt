@@ -1,4 +1,4 @@
-package com.example.digitalhuman
+package com.digitalhuman.atv
 
 import android.os.Bundle
 import android.widget.Toast
@@ -14,7 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.digitalhuman.ui.theme.DigitalHumanATVTheme
+import com.digitalhuman.atv.ui.theme.DigitalHumanATVTheme
 
 /**
  * SettingsActivity - Configuration screen for API keys and model settings

@@ -1,4 +1,4 @@
-package com.example.digitalhuman.ui
+package com.digitalhuman.atv.ui
 
 import android.os.Bundle
 import android.util.Log
@@ -8,7 +8,7 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.appcompat.app.AppCompatActivity
-import com.example.digitalhuman.R
+import com.digitalhuman.atv.R
 
 /**
  * 3D模型查看器Activity

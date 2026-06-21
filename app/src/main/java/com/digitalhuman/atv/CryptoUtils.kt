@@ -1,4 +1,4 @@
-package com.example.digitalhuman
+package com.digitalhuman.atv
 
 import android.content.Context
 import android.security.keystore.KeyGenParameterSpec

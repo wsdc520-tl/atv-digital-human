@@ -1,4 +1,4 @@
-package com.example.digitalhuman.ui
+package com.digitalhuman.atv.ui
 
 import android.os.Bundle
 import android.util.Log
@@ -11,8 +11,8 @@ import android.widget.EditText
 import android.widget.ListView
 import android.widget.TextView
 import androidx.fragment.app.Fragment
-import com.example.digitalhuman.R
-import com.example.digitalhuman.agent.AgentService
+import com.digitalhuman.atv.R
+import com.digitalhuman.atv.agent.AgentService
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.Dispatchers
