@@ -22,4 +22,6 @@
     <string name="menu_recommendation">菜单推荐</string>
     <string name="table_booking">订座服务</string>
     <string name="chef_introduction">厨师介绍</string>
+    <string name="voice_input_hint">请说话…</string>
+    <string name="voice_input_not_supported">此设备不支持语音输入</string>
 </resources>

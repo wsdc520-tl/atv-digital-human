@@ -1,9 +1,14 @@
 package com.example.digitalhuman
 
+import android.content.Intent
 import android.os.Bundle
+import android.speech.RecognizerIntent
+import android.speech.SpeechRecognizer
 import android.util.Log
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
@@ -22,6 +27,7 @@ import androidx.compose.runtime.saveable.Saver
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -117,6 +123,37 @@ fun MainScreen(
     var apiKey by rememberSaveable { mutableStateOf(initialApiKey) }
     var apiEndpoint by rememberSaveable { mutableStateOf(initialApiEndpoint) }
     var settingsSaved by rememberSaveable { mutableStateOf(false) }
+
+    // Voice input: Speech recognizer launcher
+    val context = LocalContext.current
+    val speechLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == android.app.Activity.RESULT_OK) {
+            val voiceText = result.data?.getStringArrayListExtra(
+                RecognizerIntent.EXTRA_RESULTS
+            )?.firstOrNull()
+            if (!voiceText.isNullOrBlank()) {
+                userInput = voiceText
+            }
+        }
+    }
+
+    // Voice input: Runtime permission launcher
+    val permissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { isGranted ->
+        if (isGranted) {
+            val speechIntent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE, "zh-CN")
+                putExtra(RecognizerIntent.EXTRA_PROMPT, context.getString(R.string.voice_input_hint))
+            }
+            if (SpeechRecognizer.isRecognitionAvailable(context)) {
+                speechLauncher.launch(speechIntent)
+            }
+        }
+    }
 
     // Auto-scroll to bottom of conversation
     val listState = rememberLazyListState()
@@ -372,6 +409,19 @@ fun MainScreen(
                 textStyle = TextStyle(fontSize = 16.sp)
             )
 
+            // Voice Input Button
+            OutlinedButton(
+                onClick = {
+                    if (SpeechRecognizer.isRecognitionAvailable(context)) {
+                        permissionLauncher.launch(android.Manifest.permission.RECORD_AUDIO)
+                    }
+                },
+                modifier = Modifier.height(48.dp),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary)
+            ) {
+                Text("🎤", fontSize = 20.sp)
+            }
+
             // Send Button
             Button(
                 onClick = {
@@ -396,12 +446,7 @@ fun MainScreen(
                 },
                 modifier = Modifier.height(48.dp)
             ) {
-                Icon(
-                    imageVector = Icons.Default.Send,
-                    contentDescription = "Send",
-                    modifier = Modifier.size(20.dp)
-                )
-                Spacer(modifier = Modifier.width(4.dp))
+                Text("➤", fontSize = 20.sp)
                 Text("Send", fontSize = 16.sp)
             }
 
