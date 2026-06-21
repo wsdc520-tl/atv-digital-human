@@ -12,7 +12,8 @@
     <!-- Storage permission for importing 3D models -->
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"
+        android:maxSdkVersion="32" />
     
     <!-- TV-specific features -->
     <uses-feature
@@ -24,7 +25,8 @@
     
     <application
         android:networkSecurityConfig="@xml/network_security_config"
-        android:allowBackup="true"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
@@ -63,10 +65,10 @@
     <!-- Privacy Policy and Terms of Service URLs for Play Store compliance -->
     <meta-data
         android:name="com.example.digitalhuman.privacy_policy_url"
-        android:value="https://github.com/yourusername/atv-digital-human/blob/master/PRIVACY_POLICY.md" />
+        android:value="https://github.com/nicholasgasior/atv-digital-human/blob/master/PRIVACY_POLICY.md" />
     <meta-data
         android:name="com.example.digitalhuman.terms_of_service_url"
-        android:value="https://github.com/yourusername/atv-digital-human/blob/master/TERMS_OF_SERVICE.md" />
+        android:value="https://github.com/nicholasgasior/atv-digital-human/blob/master/TERMS_OF_SERVICE.md" />
     </application>
 
 </manifest>
