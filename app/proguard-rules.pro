@@ -20,3 +20,17 @@
 # Keep model classes
 -keep class com.example.digitalhuman.model.** { *; }
 -keep class com.example.digitalhuman.agent.** { *; }
+
+# Keep CryptoUtils (Keystore encryption)
+-keep class com.example.digitalhuman.CryptoUtils { *; }
+
+# Keep Compose UI components
+-keep class com.example.digitalhuman.MainActivity { *; }
+-keep class com.example.digitalhuman.MainScreen { *; }
+-keep class com.example.digitalhuman.AgentRole { *; }
+-keep class com.example.digitalhuman.ChatMessage { *; }
+
+# Keep all @Composable functions
+-keepclassmembers class * {
+    @androidx.compose.runtime.Composable *;
+}
