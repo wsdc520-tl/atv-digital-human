@@ -118,3 +118,6 @@ apks/
 *.jks
 *.keystore
 keystore.properties
+
+# Kotlin compile cache
+.kotlin/

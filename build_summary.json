@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-06-22T05:45:45.415315",
+  "apk_file": "app-release-aligned-signed.apk",
+  "apk_size_mb": 3.38,
+  "signature_valid": true,
+  "keystore_exists": true,
+  "uncommitted_files": 3,
+  "latest_commit": "e6b8e2d feat: enable ProGuard minification + shrinkResources for APK optimization",
+  "status": "READY_FOR_TESTING"
+}
