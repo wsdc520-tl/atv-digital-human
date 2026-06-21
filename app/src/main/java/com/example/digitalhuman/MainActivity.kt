@@ -65,9 +65,10 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         Log.d(TAG, "onCreate: savedInstanceState=${savedInstanceState != null}")
         
-        // Restore persisted preferences first
+        // Restore persisted preferences (decrypt API Key from Keystore-encrypted storage)
         val prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
-        val restoredApiKey = prefs.getString(PREF_API_KEY, "") ?: ""
+        val encryptedApiKey = prefs.getString(PREF_API_KEY, "") ?: ""
+        val restoredApiKey = CryptoUtils.decrypt(this, encryptedApiKey) ?: ""
         val restoredEndpoint = prefs.getString(PREF_API_ENDPOINT, "") ?: ""
         
         setContent {
@@ -238,10 +239,11 @@ fun MainScreen(
                     ) {
                         Button(
                             onClick = {
-                                // Persist API Key and Endpoint to SharedPreferences
+                                // Encrypt API Key with Keystore and persist to SharedPreferences
+                                val encryptedApiKey = CryptoUtils.encrypt(context, apiKey)
                                 val prefs = context.getSharedPreferences(MainActivity.PREFS_NAME, Context.MODE_PRIVATE)
                                 prefs.edit()
-                                    .putString(MainActivity.PREF_API_KEY, apiKey)
+                                    .putString(MainActivity.PREF_API_KEY, encryptedApiKey)
                                     .putString(MainActivity.PREF_API_ENDPOINT, apiEndpoint)
                                     .apply()
                                 settingsSaved = true
