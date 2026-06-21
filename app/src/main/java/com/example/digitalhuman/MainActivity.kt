@@ -1,5 +1,6 @@
 package com.example.digitalhuman
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.speech.RecognizerIntent
@@ -236,7 +237,15 @@ fun MainScreen(
                         horizontalArrangement = Arrangement.End
                     ) {
                         Button(
-                            onClick = { settingsSaved = true },
+                            onClick = {
+                                // Persist API Key and Endpoint to SharedPreferences
+                                val prefs = context.getSharedPreferences(MainActivity.PREFS_NAME, Context.MODE_PRIVATE)
+                                prefs.edit()
+                                    .putString(MainActivity.PREF_API_KEY, apiKey)
+                                    .putString(MainActivity.PREF_API_ENDPOINT, apiEndpoint)
+                                    .apply()
+                                settingsSaved = true
+                            },
                             modifier = Modifier.padding(end = 8.dp)
                         ) {
                             Text("Save", fontSize = 16.sp)
