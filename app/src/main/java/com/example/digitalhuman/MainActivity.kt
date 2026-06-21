@@ -315,6 +315,7 @@ fun MainScreen() {
             Button(
                 onClick = {
                     if (userInput.isNotBlank()) {
+                        val messageToSend = userInput // Save before clearing
                         val userMsg = ChatMessage(
                             role = "User",
                             message = userInput
@@ -324,7 +325,7 @@ fun MainScreen() {
                         isLoading = true
 
                         // Simulate AI response (in real app, this would call the API)
-                        val aiResponse = generateAIResponse(selectedRole, userInput, apiKey)
+                        val aiResponse = generateAIResponse(selectedRole, messageToSend, apiKey)
                         conversationHistory = conversationHistory + ChatMessage(
                             role = selectedRole.displayName,
                             message = aiResponse
