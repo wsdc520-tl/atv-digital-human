@@ -113,3 +113,8 @@ apks/
 
 # Android Studio
 *.iws
+
+# Signing keystore (never commit secrets)
+*.jks
+*.keystore
+keystore.properties

@@ -51,7 +51,7 @@
 
 1. 克隆项目仓库
    ```bash
-   git clone https://github.com/yourusername/atv-digital-human.git
+   git clone https://github.com/nicholasgasior/atv-digital-human.git
    cd atv-digital-human
    ```
 
@@ -158,9 +158,9 @@ atv-digital-human/
 
 ## 联系方式
 
-- 项目维护者: [你的姓名]
-- Email: [你的邮箱]
-- GitHub: [@yourusername](https://github.com/yourusername)
+- 项目维护者: ATV Digital Human Contributors
+- Email: atv-digital-human@proton.me
+- GitHub: [nicholasgasior](https://github.com/nicholasgasior)
 
 ---
 

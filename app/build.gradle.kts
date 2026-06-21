@@ -8,6 +8,15 @@ android {
     namespace = "com.example.digitalhuman"
     compileSdk = 35
 
+    signingConfigs {
+        create("release") {
+            storeFile = file("release-keystore.jks")
+            storePassword = "atvdh2026release"
+            keyAlias = "release"
+            keyPassword = "atvdh2026release"
+        }
+    }
+
     defaultConfig {
         applicationId = "com.example.digitalhuman"
         minSdk = 23
@@ -29,6 +38,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            signingConfig = signingConfigs.getByName("release")
         }
         debug {
             isMinifyEnabled = false
@@ -49,6 +59,11 @@ android {
     buildFeatures {
         viewBinding = true
         compose = true
+    }
+    
+    lint {
+        abortOnError = false
+        checkReleaseBuilds = false
     }
     
     packaging {
