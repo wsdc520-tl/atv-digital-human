@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.example.digitalhuman">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!-- Network permissions for AI Agent communication -->
     <uses-permission android:name="android.permission.INTERNET" />
@@ -53,6 +52,13 @@
             android:name=".SettingsActivity"
             android:exported="false"
             android:label="设置" />
+        
+        <!-- 3D Model Viewer Activity -->
+        <activity
+            android:name=".ui.ModelViewerActivity"
+            android:exported="false"
+            android:label="3D模型查看器"
+            android:screenOrientation="landscape" />
     </application>
 
 </manifest>

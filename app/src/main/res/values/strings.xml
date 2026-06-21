@@ -7,6 +7,7 @@
     <string name="booking_role">订座客服</string>
     <string name="start_conversation">开始对话</string>
     <string name="clear_conversation">清空对话</string>
+    <string name="select_role_title">选择数字人角色</string>
     <string name="select_role">选择角色</string>
     <string name="conversation">对话</string>
     <string name="loading">加载中...</string>

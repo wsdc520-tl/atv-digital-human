@@ -52,12 +52,19 @@ class AgentService(private val context: Context) {
                 connection.connectTimeout = TIMEOUT_MS
                 connection.readTimeout = TIMEOUT_MS
                 
+                val messagesArray = org.json.JSONArray()
+                messagesArray.put(JSONObject().apply {
+                    put("role", "system")
+                    put("content", systemPrompt)
+                })
+                messagesArray.put(JSONObject().apply {
+                    put("role", "user")
+                    put("content", userMessage)
+                })
+                
                 val requestBody = JSONObject().apply {
                     put("model", "gpt-4")
-                    put("messages", JSONObject().apply {
-                        put("role", "system")
-                        put("content", systemPrompt)
-                    }.toList())
+                    put("messages", messagesArray)
                     put("max_tokens", 500)
                     put("temperature", 0.7)
                 }

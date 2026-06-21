@@ -5,10 +5,11 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -16,9 +17,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.tv.material3.Icon
-import androidx.tv.material3.Text
-import androidx.tv.material3.ListItem
 import com.example.digitalhuman.ui.theme.DigitalHumanATVTheme
 
 /**
@@ -84,7 +82,7 @@ fun MainScreen() {
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
-            items(AgentRole.entries) { role ->
+            items(AgentRole.entries.toList()) { role ->
                 AgentRoleButton(
                     role = role,
                     isSelected = selectedRole == role,
@@ -116,53 +114,55 @@ fun MainScreen() {
             horizontalArrangement = Arrangement.SpaceEvenly,
             modifier = Modifier.fillMaxWidth()
         ) {
-            StartConversationButton(onClick = {
-                isLoading = true
-                // Simulate AI response
-                conversationHistory += ChatMessage(
-                    role = "Assistant",
-                    message = "你好！我是${selectedRole.displayName}，有什么可以帮助你的吗？"
-                )
-                isLoading = false
-            })
+            Button(
+                onClick = {
+                    isLoading = true
+                    conversationHistory = conversationHistory + ChatMessage(
+                        role = "Assistant",
+                        message = "你好！我是${selectedRole.displayName}，有什么可以帮助你的吗？"
+                    )
+                    isLoading = false
+                },
+                modifier = Modifier.padding(8.dp)
+            ) {
+                Text("Start Conversation")
+            }
             
-            ClearConversationButton(onClick = {
-                conversationHistory = emptyList()
-            })
+            OutlinedButton(
+                onClick = {
+                    conversationHistory = emptyList()
+                },
+                modifier = Modifier.padding(8.dp)
+            ) {
+                Text("Clear")
+            }
         }
     }
 }
 
 @Composable
 fun DigitalHumanAvatar(role: AgentRole, modifier: Modifier = Modifier) {
-    Box(
+    Card(
         modifier = modifier,
-        contentAlignment = Alignment.Center
+        shape = MaterialTheme.shapes.large
     ) {
-        // Placeholder for 3D model rendering
-        // In production, this would use Filament or WebView + Three.js
-        Card(
+        Box(
             modifier = Modifier.fillMaxSize(),
-            shape = MaterialTheme.shapes.large
+            contentAlignment = Alignment.Center
         ) {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Person,
-                    contentDescription = "3D Avatar",
-                    modifier = Modifier.size(120.dp),
-                    tint = role.color
-                )
-                
-                Text(
-                    text = role.displayName,
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Medium,
-                    modifier = Modifier.align(Alignment.BottomCenter)
-                )
-            }
+            Icon(
+                imageVector = Icons.Filled.Person,
+                contentDescription = "3D Avatar",
+                modifier = Modifier.size(120.dp),
+                tint = role.color
+            )
+            
+            Text(
+                text = role.displayName,
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Medium,
+                modifier = Modifier.align(Alignment.BottomCenter)
+            )
         }
     }
 }
@@ -201,9 +201,12 @@ fun ConversationList(
         
         if (isLoading) {
             item {
-                CircularProgressIndicator(
-                    modifier = Modifier.align(Alignment.CenterHorizontally)
-                )
+                Box(
+                    modifier = Modifier.fillMaxWidth(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator()
+                }
             }
         }
     }
@@ -220,26 +223,6 @@ fun ChatBubble(message: ChatMessage) {
             modifier = Modifier.padding(16.dp),
             fontSize = 18.sp
         )
-    }
-}
-
-@Composable
-fun StartConversationButton(onClick: () -> Unit) {
-    Button(
-        onClick = onClick,
-        modifier = Modifier.padding(8.dp)
-    ) {
-        Text("Start Conversation")
-    }
-}
-
-@Composable
-fun ClearConversationButton(onClick: () -> Unit) {
-    OutlinedButton(
-        onClick = onClick,
-        modifier = Modifier.padding(8.dp)
-    ) {
-        Text("Clear")
     }
 }
 

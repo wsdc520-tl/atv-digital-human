@@ -1,0 +1,12 @@
+{
+    "name": "placeholder_character",
+    "format": "glb",
+    "description": "示例3D人物模型占位符",
+    "metadata": {
+        "vertices": 10000,
+        "faces": 20000,
+        "animations": ["idle", "walk", "talk"],
+        "texture_resolution": "1024x1024"
+    },
+    "usage": "请将实际的GLB模型文件放置在此目录下"
+}

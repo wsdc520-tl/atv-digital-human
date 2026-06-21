@@ -2,89 +2,48 @@ package com.example.digitalhuman.render
 
 import android.content.Context
 import android.util.Log
-import com.google.android.filament.*
-import com.google.android.filament.utils.Importer
-import kotlinx.coroutines.*
+import android.webkit.WebView
 
 /**
- * ModelLoader - Handles 3D model loading using Filament
- * Supports GLB/OBJ formats
+ * ModelLoader - Handles 3D model loading via WebView+Three.js
+ * MVP: Uses web-based rendering instead of native Filament
  */
 class ModelLoader(private val context: Context) {
     companion object {
         private const val TAG = "ModelLoader"
     }
     
-    private var engine: Engine? = null
-    private var renderer: Renderer? = null
-    private var scene: Scene? = null
-    private var camera: Camera? = null
+    private var webView: WebView? = null
+    private var isInitialized = false
     
     /**
-     * Initialize Filament engine
+     * Initialize WebView-based 3D engine
      */
-    fun initialize() {
-        engine = Engine.create()
-        renderer = engine?.let { RenderContext(it) }
-        scene = Scene()
-        camera = engine?.createCamera(Scene.CullFrustum()).apply {
-            setViewport(0, 0, 1920, 1080) // ATV resolution
-        }
-        Log.d(TAG, "Filament engine initialized")
+    fun initialize(webView: WebView) {
+        this.webView = webView
+        this.isInitialized = true
+        Log.d(TAG, "WebView-based 3D engine initialized")
     }
     
     /**
-     * Load a 3D model from assets
+     * Load a 3D model from assets via WebView
      */
-    suspend fun loadModel(assetPath: String): Entity? {
-        return withContext(Dispatchers.IO) {
-            try {
-                val filamentAsset = Importer.load(engine, assetPath)
-                if (filamentAsset != null) {
-                    scene?.let { 
-                        filamentAsset.rootEntities.forEach { entity ->
-                            it.addEntity(entity)
-                        }
-                    }
-                    Log.d(TAG, "Model loaded: $assetPath")
-                    filamentAsset.rootEntities.firstOrNull()
-                } else {
-                    Log.e(TAG, "Failed to load model: $assetPath")
-                    null
-                }
-            } catch (e: Exception) {
-                Log.e(TAG, "Error loading model", e)
-                null
-            }
+    fun loadModel(assetPath: String) {
+        if (!isInitialized || webView == null) {
+            Log.e(TAG, "Engine not initialized - call initialize(webView) first")
+            return
         }
-    }
-    
-    /**
-     * Render frame
-     */
-    fun render() {
-        engine?.let { eng ->
-            renderer?.let { rend ->
-                rend.submit(engine?.createCommandBuffer()?.apply {
-                    render(scene)
-                })
-            }
-        }
+        val jsCode = "if(window.loadModel) window.loadModel('$assetPath');"
+        webView?.evaluateJavascript(jsCode, null)
+        Log.d(TAG, "Model load requested: $assetPath")
     }
     
     /**
      * Cleanup resources
      */
     fun cleanup() {
-        engine?.let { 
-            camera?.let { cam -> engine?.destroyCamera(cam) }
-            scene?.let { s -> engine?.destroyScene(s) }
-            engine?.destroy()
-        }
-        engine = null
-        renderer = null
-        scene = null
-        camera = null
+        webView = null
+        isInitialized = false
         Log.d(TAG, "Resources cleaned up")
     }
 }
