@@ -3,25 +3,32 @@ package com.example.digitalhuman
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.*
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.digitalhuman.ui.theme.DigitalHumanATVTheme
 
 /**
- * MainActivity - Main entry point for Android TV
- * Demonstrates the digital human avatar with AI Agent interaction
+ * MainActivity - Android TV Digital Human Assistant
+ * Features: Multi-role AI Agent interaction with 3D avatar display,
+ * real-time conversation, API key configuration, and role switching.
  */
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -44,40 +51,139 @@ fun MainScreen() {
     var selectedRole by remember { mutableStateOf(AgentRole.WELCOME) }
     var conversationHistory by remember { mutableStateOf(listOf<ChatMessage>()) }
     var isLoading by remember { mutableStateOf(false) }
-    
+    var userInput by remember { mutableStateOf("") }
+    var showSettings by remember { mutableStateOf(false) }
+    var apiKey by remember { mutableStateOf("") }
+    var apiEndpoint by remember { mutableStateOf("https://api.openai.com/v1/chat/completions") }
+    var settingsSaved by remember { mutableStateOf(false) }
+
+    // Auto-scroll to bottom of conversation
+    val listState = rememberLazyListState()
+    LaunchedEffect(conversationHistory.size) {
+        if (conversationHistory.isNotEmpty()) {
+            listState.animateScrollToItem(conversationHistory.size - 1)
+        }
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // Header
-        Text(
-            text = "Digital Human Assistant",
-            fontSize = 32.sp,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary
-        )
-        
-        Spacer(modifier = Modifier.height(24.dp))
-        
+        // Header with Settings Button
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "🤖 Digital Human Assistant",
+                fontSize = 32.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary
+            )
+            IconButton(
+                onClick = { showSettings = !showSettings }
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Settings,
+                    contentDescription = "Settings",
+                    tint = MaterialTheme.colorScheme.onSurface
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // Settings Panel
+        if (showSettings) {
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 16.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text(
+                        text = "⚙️ AI Agent Configuration",
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    OutlinedTextField(
+                        value = apiKey,
+                        onValueChange = { apiKey = it },
+                        label = { Text("API Key") },
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true,
+                        textStyle = TextStyle(fontSize = 16.sp)
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    OutlinedTextField(
+                        value = apiEndpoint,
+                        onValueChange = { apiEndpoint = it },
+                        label = { Text("API Endpoint") },
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true,
+                        textStyle = TextStyle(fontSize = 16.sp)
+                    )
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.End
+                    ) {
+                        Button(
+                            onClick = { settingsSaved = true },
+                            modifier = Modifier.padding(end = 8.dp)
+                        ) {
+                            Text("Save", fontSize = 16.sp)
+                        }
+                        OutlinedButton(
+                            onClick = { showSettings = false },
+                            modifier = Modifier.padding(end = 8.dp)
+                        ) {
+                            Text("Cancel", fontSize = 16.sp)
+                        }
+                    }
+
+                    if (settingsSaved) {
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = "✅ Settings saved!",
+                            color = Color(0xFF4CAF50),
+                            fontSize = 16.sp,
+                            textAlign = TextAlign.End
+                        )
+                    }
+                }
+            }
+        }
+
         // 3D Avatar Display Area
         DigitalHumanAvatar(
             role = selectedRole,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(300.dp)
+                .height(200.dp)
         )
-        
-        Spacer(modifier = Modifier.height(32.dp))
-        
+
+        Spacer(modifier = Modifier.height(24.dp))
+
         // Role Selection
         Text(
-            text = "Select Agent Role:",
-            fontSize = 24.sp,
-            fontWeight = FontWeight.SemiBold
+            text = "🎭 Select Agent Role:",
+            fontSize = 22.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onSurface
         )
-        
+
+        Spacer(modifier = Modifier.height(12.dp))
+
         LazyRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceEvenly
@@ -86,56 +192,198 @@ fun MainScreen() {
                 AgentRoleButton(
                     role = role,
                     isSelected = selectedRole == role,
-                    onClick = { selectedRole = role }
+                    onClick = {
+                        selectedRole = role
+                        conversationHistory = listOf(
+                            ChatMessage(
+                                role = "System",
+                                message = "Switched to ${role.displayName}. ${role.systemPrompt}"
+                            )
+                        )
+                    }
                 )
             }
         }
-        
-        Spacer(modifier = Modifier.height(32.dp))
-        
+
+        Spacer(modifier = Modifier.height(24.dp))
+
         // Conversation History
         Text(
-            text = "Conversation",
-            fontSize = 24.sp,
-            fontWeight = FontWeight.SemiBold
+            text = "💬 Conversation",
+            fontSize = 20.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onSurface
         )
-        
-        Spacer(modifier = Modifier.height(16.dp))
-        
-        ConversationList(
-            messages = conversationHistory,
-            isLoading = isLoading
-        )
-        
-        Spacer(modifier = Modifier.height(16.dp))
-        
-        // Action Buttons
-        Row(
-            horizontalArrangement = Arrangement.SpaceEvenly,
-            modifier = Modifier.fillMaxWidth()
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // Conversation List with proper scrolling
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(250.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
         ) {
+            LazyColumn(
+                state = listState,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                if (conversationHistory.isEmpty()) {
+                    item {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(32.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "No messages yet.\nStart a conversation below!",
+                                fontSize = 18.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.Center
+                            )
+                        }
+                    }
+                }
+
+                items(conversationHistory) { message ->
+                    ChatBubble(message)
+                }
+
+                if (isLoading) {
+                    item {
+                        Box(
+                            modifier = Modifier.fillMaxWidth(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                CircularProgressIndicator(modifier = Modifier.size(24.dp))
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    text = "${selectedRole.displayName} is thinking...",
+                                    fontSize = 16.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // Input Field and Action Buttons
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            // Text Input
+            BasicTextField(
+                value = userInput,
+                onValueChange = { userInput = it },
+                modifier = Modifier
+                    .weight(1f)
+                    .height(48.dp),
+                decorationBox = { innerTextField ->
+                    OutlinedTextField(
+                        value = userInput,
+                        onValueChange = { },
+                        modifier = Modifier.fillMaxSize(),
+                        placeholder = {
+                            Text(
+                                "Type your message to ${selectedRole.displayName}...",
+                                fontSize = 16.sp,
+                                color = Color.Gray
+                            )
+                        },
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = MaterialTheme.colorScheme.primary,
+                            unfocusedBorderColor = Color.Gray
+                        )
+                    )
+                    innerTextField()
+                },
+                textStyle = TextStyle(fontSize = 16.sp)
+            )
+
+            // Send Button
             Button(
                 onClick = {
-                    isLoading = true
-                    conversationHistory = conversationHistory + ChatMessage(
-                        role = "Assistant",
-                        message = "你好！我是${selectedRole.displayName}，有什么可以帮助你的吗？"
-                    )
-                    isLoading = false
+                    if (userInput.isNotBlank()) {
+                        val userMsg = ChatMessage(
+                            role = "User",
+                            message = userInput
+                        )
+                        conversationHistory = conversationHistory + userMsg
+                        userInput = ""
+                        isLoading = true
+
+                        // Simulate AI response (in real app, this would call the API)
+                        val aiResponse = generateAIResponse(selectedRole, userInput, apiKey)
+                        conversationHistory = conversationHistory + ChatMessage(
+                            role = selectedRole.displayName,
+                            message = aiResponse
+                        )
+                        isLoading = false
+                    }
                 },
-                modifier = Modifier.padding(8.dp)
+                modifier = Modifier.height(48.dp)
             ) {
-                Text("Start Conversation")
+                Icon(
+                    imageVector = Icons.Default.Send,
+                    contentDescription = "Send",
+                    modifier = Modifier.size(20.dp)
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Text("Send", fontSize = 16.sp)
             }
-            
+
+            // Clear Button
             OutlinedButton(
                 onClick = {
                     conversationHistory = emptyList()
+                    userInput = ""
                 },
-                modifier = Modifier.padding(8.dp)
+                modifier = Modifier.height(48.dp)
             ) {
-                Text("Clear")
+                Icon(
+                    imageVector = Icons.Default.Clear,
+                    contentDescription = "Clear",
+                    modifier = Modifier.size(20.dp)
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Text("Clear", fontSize = 16.sp)
             }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // Status Bar
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "Role: ${selectedRole.displayName}",
+                fontSize = 14.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Text(
+                text = "Messages: ${conversationHistory.size}",
+                fontSize = 14.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Text(
+                text = if (apiKey.isBlank()) "⚠️ No API Key configured" else "✅ API Key configured",
+                fontSize = 14.sp,
+                color = if (apiKey.isBlank()) Color.Red else Color.Green
+            )
         }
     }
 }
@@ -144,25 +392,39 @@ fun MainScreen() {
 fun DigitalHumanAvatar(role: AgentRole, modifier: Modifier = Modifier) {
     Card(
         modifier = modifier,
-        shape = MaterialTheme.shapes.large
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+        border = BorderStroke(2.dp, role.color)
     ) {
         Box(
             modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center
         ) {
+            // Animated avatar placeholder (would be 3D model in production)
             Icon(
                 imageVector = Icons.Filled.Person,
-                contentDescription = "3D Avatar",
-                modifier = Modifier.size(120.dp),
+                contentDescription = "Digital Human Avatar",
+                modifier = Modifier.size(100.dp),
                 tint = role.color
             )
-            
+
             Text(
                 text = role.displayName,
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Medium,
+                fontSize = 24.sp,
+                fontWeight = FontWeight.Bold,
+                color = role.color,
                 modifier = Modifier.align(Alignment.BottomCenter)
             )
+
+            // Role indicator badge
+            Badge(
+                modifier = Modifier.align(Alignment.TopEnd)
+            ) {
+                Text(
+                    text = "●",
+                    fontSize = 20.sp,
+                    color = role.color
+                )
+            }
         }
     }
 }
@@ -175,55 +437,103 @@ fun AgentRoleButton(
 ) {
     Button(
         onClick = onClick,
-        modifier = Modifier.padding(8.dp),
+        modifier = Modifier.padding(horizontal = 4.dp),
         colors = ButtonDefaults.buttonColors(
-            containerColor = if (isSelected) role.color else MaterialTheme.colorScheme.surfaceVariant
+            containerColor = if (isSelected) role.color else MaterialTheme.colorScheme.surfaceVariant,
+            contentColor = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurface
+        ),
+        elevation = ButtonDefaults.buttonElevation(
+            defaultElevation = if (isSelected) 8.dp else 2.dp
         )
     ) {
-        Text(text = role.displayName, fontSize = 16.sp)
-    }
-}
-
-@Composable
-fun ConversationList(
-    messages: List<ChatMessage>,
-    isLoading: Boolean
-) {
-    LazyColumn(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(200.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        items(messages) { message ->
-            ChatBubble(message)
-        }
-        
-        if (isLoading) {
-            item {
-                Box(
-                    modifier = Modifier.fillMaxWidth(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    CircularProgressIndicator()
-                }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (isSelected) {
+                Icon(
+                    imageVector = Icons.Default.Check,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp)
+                )
+                Spacer(modifier = Modifier.width(4.dp))
             }
+            Text(text = role.displayName, fontSize = 18.sp, fontWeight = FontWeight.Medium)
         }
     }
 }
 
 @Composable
 fun ChatBubble(message: ChatMessage) {
+    val isUser = message.role == "User"
+    val isSystem = message.role == "System"
+
     Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.medium
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 4.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = when {
+                isUser -> MaterialTheme.colorScheme.primaryContainer
+                isSystem -> MaterialTheme.colorScheme.surfaceVariant
+                else -> MaterialTheme.colorScheme.secondaryContainer
+            }
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
-        Text(
-            text = "${message.role}: ${message.message}",
-            modifier = Modifier.padding(16.dp),
-            fontSize = 18.sp
-        )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            horizontalArrangement = if (isUser) Arrangement.End else Arrangement.Start
+        ) {
+            Column(
+                horizontalAlignment = if (isUser) Alignment.End else Alignment.Start
+            ) {
+                Text(
+                    text = message.role,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = if (isUser) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary,
+                    modifier = Modifier.padding(bottom = 4.dp)
+                )
+                Text(
+                    text = message.message,
+                    fontSize = 16.sp,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    lineHeight = 22.sp
+                )
+            }
+        }
     }
+}
+
+// Badge component for role indicators
+@Composable
+fun Badge(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Box(
+        modifier = modifier
+            .size(24.dp)
+            .background(Color.Red, shape = MaterialTheme.shapes.small)
+    ) {
+        content()
+    }
+}
+
+/**
+ * Simulated AI response generator.
+ * In production, this would make HTTP requests to the configured API endpoint.
+ */
+fun generateAIResponse(role: AgentRole, userMessage: String, apiKey: String): String {
+    // If no API key is configured, return simulated responses based on role
+    if (apiKey.isBlank()) {
+        return when (role) {
+            AgentRole.WELCOME -> "欢迎来到我们餐厅！我是前台迎宾${role.displayName}。请问几位用餐？需要我为您推荐座位吗？"
+            AgentRole.WAITER -> "您好！我是菜单推荐专家${role.displayName}。根据您今天的口味偏好，我推荐我们的招牌菜。请问您对辣度有什么要求？"
+            AgentRole.CHEF -> "我是主厨${role.displayName}。这道菜选用新鲜食材，采用传统工艺精心烹制。让我为您详细介绍制作过程..."
+            AgentRole.BOOKING -> "您好！我是订座客服${role.displayName}。请问您需要预订什么时间的座位？有几位客人？是否需要特殊安排？"
+        }
+    }
+
+    // If API key is configured, simulate API call response
+    return "（模拟响应）${role.displayName}已收到您的消息：\"${userMessage}\"。在实际部署中，这将通过API调用生成智能回复。"
 }
 
 // Data Models
@@ -232,6 +542,10 @@ data class ChatMessage(
     val message: String
 )
 
+/**
+ * AgentRole enum defining all available AI agent roles for the restaurant scenario.
+ * Each role has a display name, accent color, and system prompt.
+ */
 enum class AgentRole(
     val displayName: String,
     val color: Color,
