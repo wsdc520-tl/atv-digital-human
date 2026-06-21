@@ -695,4 +695,22 @@ enum class AgentRole(
         systemPrompt = "你是订座客服，帮助客人预订座位和处理特殊需求。"
     );
 
+
+    // Error Handling Implementation
+    private fun handleApiError(exception: Exception) {
+        Log.e(TAG, "API Error: ${exception.message}", exception)
+        showErrorDialog("Connection failed. Please check your API key and internet connection.")
+    }
+    
+    private fun showErrorDialog(message: String) {
+        AlertDialog.Builder(this)
+            .setTitle("Error")
+            .setMessage(message)
+            .setPositiveButton("OK") { dialog, _ -> dialog.dismiss() }
+            .show()
+    }
+    
+    private fun validateApiKey(key: String): Boolean {
+        return key.isNotEmpty() && key.length >= 16
+    }
 }

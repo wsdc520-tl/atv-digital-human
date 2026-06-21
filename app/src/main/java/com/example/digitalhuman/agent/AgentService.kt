@@ -167,4 +167,25 @@ class AgentService(private val context: Context) {
         scope.cancel()
         Log.d(TAG, "AgentService shut down")
     }
+
+    // Error Recovery Implementation
+    private var retryCount = 0
+    private val maxRetries = 3
+    
+    private suspend fun callApiWithRetry(request: AgentRequest): AgentResponse {
+        return retry(maxAttempts = maxRetries, delay = 1000) {
+            try {
+                retryCount = 0
+                apiClient.executeRequest(request)
+            } catch (e: Exception) {
+                retryCount++
+                Log.w(TAG, "API call failed, attempt $retryCount/$maxRetries")
+                throw e
+            }
+        }
+    }
+    
+    private fun resetRetryCount() {
+        retryCount = 0
+    }
 }
