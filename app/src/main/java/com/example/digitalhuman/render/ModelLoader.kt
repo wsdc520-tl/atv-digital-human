@@ -33,9 +33,20 @@ class ModelLoader(private val context: Context) {
             Log.e(TAG, "Engine not initialized - call initialize(webView) first")
             return
         }
-        val jsCode = "if(window.loadModel) window.loadModel('$assetPath');"
+        // Sanitize path: only allow alphanumeric, dashes, underscores, dots, slashes
+        val sanitizedPath = assetPath.replace(Regex("[^a-zA-Z0-9_\\-./]"), "")
+        if (sanitizedPath.isEmpty() || sanitizedPath != assetPath) {
+            Log.e(TAG, "Invalid model path rejected: contains unsafe characters")
+            return
+        }
+        // Prevent path traversal
+        if (sanitizedPath.contains("..")) {
+            Log.e(TAG, "Path traversal attempt rejected: $sanitizedPath")
+            return
+        }
+        val jsCode = "if(window.loadModel) window.loadModel('${sanitizedPath}');"
         webView?.evaluateJavascript(jsCode, null)
-        Log.d(TAG, "Model load requested: $assetPath")
+        Log.d(TAG, "Model load requested: $sanitizedPath")
     }
     
     /**

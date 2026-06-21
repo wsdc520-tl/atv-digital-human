@@ -1,6 +1,7 @@
 package com.example.digitalhuman.ui
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -12,15 +13,25 @@ import android.widget.TextView
 import androidx.fragment.app.Fragment
 import com.example.digitalhuman.R
 import com.example.digitalhuman.agent.AgentService
-import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
+import androidx.lifecycle.lifecycleScope
+import java.io.IOException
+import java.net.SocketTimeoutException
 
 /**
  * 对话界面Fragment
  * 显示数字人和用户的对话历史
  */
 class ConversationFragment : Fragment() {
+    
+    companion object {
+        private const val TAG = "ConversationFragment"
+        private const val MAX_MESSAGES = 200
+    }
     
     private lateinit var messageListView: ListView
     private lateinit var messageInput: EditText
@@ -29,7 +40,13 @@ class ConversationFragment : Fragment() {
     
     private var messageAdapter: ArrayAdapter<String>? = null
     private var agentService: AgentService? = null
-    private val uiScope = CoroutineScope(Dispatchers.Main)
+    
+    /** Current role prompt - configurable, not hardcoded */
+    var currentRolePrompt: String = "你是餐厅的智能助手，友好地回答客人的问题。"
+    
+    /** Guard: only one API call at a time */
+    private var pendingJob: Job? = null
+    private var isSending = false
     
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -73,34 +90,60 @@ class ConversationFragment : Fragment() {
     }
     
     private fun sendMessage() {
+        if (isSending) {
+            // Concurrent guard: drop request while another is in-flight
+            return
+        }
         val message = messageInput.text.toString().trim()
         if (message.isEmpty()) return
+        
+        isSending = true
+        sendButton.isEnabled = false
         
         addMessage("用户: $message")
         messageInput.text.clear()
         statusTextView.text = "AI正在思考..."
         
-        uiScope.launch {
+        pendingJob = lifecycleScope.launch {
             try {
-                val response = agentService?.getResponse(
-                    systemPrompt = "你是餐厅的智能助手，友好地回答客人的问题。",
-                    userMessage = message
-                ) ?: "服务未就绪"
+                val response = withContext(Dispatchers.IO) {
+                    agentService?.getResponse(
+                        systemPrompt = currentRolePrompt,
+                        userMessage = message
+                    ) ?: "服务未就绪"
+                }
                 addMessage("数字人: $response")
                 statusTextView.text = "就绪"
+            } catch (e: CancellationException) {
+                // Fragment destroyed during request - silently ignore
+                Log.d(TAG, "Request cancelled (fragment destroyed)")
+            } catch (e: SocketTimeoutException) {
+                addMessage("数字人: 请求超时，请检查网络连接")
+                statusTextView.text = "超时"
+            } catch (e: IOException) {
+                addMessage("数字人: 网络异常，请检查网络设置")
+                statusTextView.text = "网络错误"
             } catch (e: Exception) {
-                addMessage("数字人: 抱歉，出了点问题")
+                Log.e(TAG, "Unexpected error in sendMessage", e)
+                addMessage("数字人: 抱歉，服务暂时不可用")
                 statusTextView.text = "错误"
+            } finally {
+                isSending = false
+                if (isAdded) sendButton.isEnabled = true
             }
         }
     }
     
     private fun addMessage(text: String) {
-        messageAdapter?.let {
-            it.add(text)
-            it.notifyDataSetChanged()
+        messageAdapter?.let { adapter ->
+            // Prevent unbounded growth
+            if (adapter.count >= MAX_MESSAGES) {
+                adapter.remove(adapter.getItem(0))
+            }
+            adapter.add(text)
+            adapter.notifyDataSetChanged()
             messageListView.postDelayed({
-                messageListView.setSelection(it.count - 1)
+                messageListView.setSelection(adapter.count - 1)
             }, 100)
         }
     }
@@ -111,7 +154,11 @@ class ConversationFragment : Fragment() {
     }
     
     override fun onDestroyView() {
-        super.onDestroyView()
+        // Cancel in-flight coroutine to prevent memory leak
+        pendingJob?.cancel()
+        pendingJob = null
         agentService?.shutdown()
+        agentService = null
+        super.onDestroyView()
     }
 }
