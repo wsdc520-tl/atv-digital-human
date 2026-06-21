@@ -1,0 +1,17 @@
+{
+  "has_record_audio_permission": true,
+  "has_internet_permission": true,
+  "has_leanback_feature": false,
+  "has_voice_ui_in_main": false,
+  "has_voice_ui_in_settings": false,
+  "has_voice_recognition_logic": false,
+  "has_text_input": true,
+  "has_voice_strings": 0,
+  "has_vector_drawables": true,
+  "missing_features": [
+    "No voice/mic button in main UI",
+    "No voice recognition logic",
+    "No voice button in settings"
+  ],
+  "security_issues": []
+}

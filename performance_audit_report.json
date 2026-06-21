@@ -1,0 +1,55 @@
+{
+  "audit_date": "2026-06-22",
+  "total_findings": 2,
+  "findings": [
+    {
+      "type": "kt_issues",
+      "issues": [
+        {
+          "file": "MainActivity.kt",
+          "issue": "Debug logging"
+        },
+        {
+          "file": "MainActivity.kt",
+          "issue": "Long method"
+        },
+        {
+          "file": "AgentService.kt",
+          "issue": "Debug logging"
+        },
+        {
+          "file": "AgentService.kt",
+          "issue": "Long method"
+        },
+        {
+          "file": "RestaurantScenarioManager.kt",
+          "issue": "Debug logging"
+        },
+        {
+          "file": "RestaurantScenarioManager.kt",
+          "issue": "Long method"
+        },
+        {
+          "file": "ModelLoader.kt",
+          "issue": "Debug logging"
+        },
+        {
+          "file": "ConversationFragment.kt",
+          "issue": "Debug logging"
+        },
+        {
+          "file": "ModelViewerActivity.kt",
+          "issue": "Debug logging"
+        }
+      ]
+    },
+    {
+      "type": "tv_missing_features",
+      "missing": [
+        "Large text support",
+        "Voice input support"
+      ]
+    }
+  ],
+  "overall_rating": "GOOD"
+}
