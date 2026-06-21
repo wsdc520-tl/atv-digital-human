@@ -21,6 +21,7 @@ import kotlinx.coroutines.launch
 import androidx.lifecycle.lifecycleScope
 import java.io.IOException
 import java.net.SocketTimeoutException
+import android.text.Html
 
 /**
  * 对话界面Fragment
@@ -94,7 +95,7 @@ class ConversationFragment : Fragment() {
             // Concurrent guard: drop request while another is in-flight
             return
         }
-        val message = messageInput.text.toString().trim()
+        val message = sanitizeInput(messageInput.text.toString())
         if (message.isEmpty()) return
         
         isSending = true
@@ -148,6 +149,22 @@ class ConversationFragment : Fragment() {
         }
     }
     
+
+    /**
+     * SECURITY: Sanitize user input to prevent XSS and injection attacks
+     */
+    private fun sanitizeInput(input: String): String {
+        // Remove HTML/script tags
+        var sanitized = input.replace("<[^>]*>".toRegex(), "")
+        
+        // Remove dangerous characters
+        sanitized = sanitized.replace("[<>&"'\\]".toRegex(), "")
+        
+        // Limit length to prevent buffer overflow
+        sanitized = sanitized.take(1000)
+        
+        return sanitized.trim()
+    }
     private fun loadDefaultRole() {
         statusTextView.text = "加载角色配置..."
         addMessage("系统: 欢迎使用ATV数字人应用！请选择一个角色开始对话。")

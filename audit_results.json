@@ -1,0 +1,12 @@
+{
+  "errors": [],
+  "warnings": [
+    "app\\src\\main\\res\\layout\\fragment_conversation.xml: Focusable widget without android:focusable attribute",
+    "Activity exported without intent-filter: <activity\n            android:name=\".MainActivity\"\n            android:exported=\"true\"\n            android:label=\"@string/app_name\"\n            android:theme=\"@style/Theme.DigitalHumanATV\">"
+  ],
+  "improvements": [
+    "app\\src\\main\\res\\layout\\fragment_conversation.xml: Consider using match_parent/wrap_parent instead of fixed dp for TV"
+  ],
+  "total_files_audited": 20,
+  "critical_issues": 0
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "type": "Potential WebView Injection",
+    "file": "app\\src\\main\\java\\com\\example\\digitalhuman\\ui\\ModelViewerActivity.kt:40",
+    "code": "loadUrl(\"file:///android_asset/viewer.html\")",
+    "severity": "MEDIUM"
+  },
+  {
+    "type": "Potential WebView Injection",
+    "file": "app\\src\\main\\java\\com\\example\\digitalhuman\\ui\\ModelViewerActivity.kt:51",
+    "code": "webView.evaluateJavascript(jsCode, null)",
+    "severity": "MEDIUM"
+  }
+]
