@@ -3,7 +3,9 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="16dp"
+    android:focusable="true"
+    android:focusableInTouchMode="false">
 
     <TextView
         android:id="@+id/roleTitle"
@@ -13,7 +15,8 @@
         android:textSize="24sp"
         android:textStyle="bold"
         android:gravity="center"
-        android:layout_marginBottom="24dp" />
+        android:layout_marginBottom="24dp"
+        android:focusable="false" />
 
     <GridView
         android:id="@+id/roleGridView"
@@ -21,6 +24,10 @@
         android:layout_height="wrap_content"
         android:numColumns="2"
         android:horizontalSpacing="16dp"
-        android:verticalSpacing="16dp" />
+        android:verticalSpacing="16dp"
+        android:focusable="true"
+        android:descendantFocusability="beforeDescendants"
+        android:clipToPadding="false"
+        android:padding="8dp" />
 
 </LinearLayout>

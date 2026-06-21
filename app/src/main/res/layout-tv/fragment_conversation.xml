@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="32dp"
+    android:focusable="true"
+    android:focusableInTouchMode="false">
+
+    <!-- 状态显示 -->
+    <TextView
+        android:id="@+id/statusText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="就绪"
+        android:textSize="20sp"
+        android:gravity="end"
+        android:layout_marginBottom="16dp"
+        android:focusable="false" />
+
+    <!-- 消息列表 -->
+    <ListView
+        android:id="@+id/messageListView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="#E0E0E0"
+        android:dividerHeight="2dp"
+        android:padding="16dp"
+        android:focusable="true"
+        android:descendantFocusability="afterDescendants"
+        android:clipToPadding="false" />
+
+    <!-- 输入区域 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="16dp"
+        android:focusable="false">
+
+        <EditText
+            android:id="@+id/messageInput"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="输入消息..."
+            android:inputType="textMultiLine"
+            android:maxLines="4"
+            android:padding="16dp"
+            android:textSize="18sp"
+            android:focusable="true"
+            android:nextFocusRight="@+id/sendButton"
+            android:nextFocusDown="@+id/sendButton" />
+
+        <Button
+            android:id="@+id/sendButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="发送"
+            android:layout_marginStart="16dp"
+            android:padding="16dp"
+            android:textSize="18sp"
+            android:focusable="true"
+            android:nextFocusLeft="@+id/messageInput"
+            android:nextFocusUp="@+id/messageInput" />
+
+    </LinearLayout>
+
+</LinearLayout>
