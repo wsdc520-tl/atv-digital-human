@@ -683,4 +683,5 @@ enum class AgentRole(
         color = Color(0xFFFFD700),
         systemPrompt = "你是订座客服，帮助客人预订座位和处理特殊需求。"
     );
+
 }
