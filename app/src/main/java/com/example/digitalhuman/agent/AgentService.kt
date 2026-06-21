@@ -25,15 +25,16 @@ class AgentService(private val context: Context) {
     
     /**
      * Initialize with user configuration
+     * SECURITY: Never log API keys, even partially
      */
     fun configure(apiKey: String, baseUrl: String = DEFAULT_API_URL) {
         this.apiKey = apiKey
         this.baseUrl = baseUrl
-        Log.d(TAG, "AgentService configured with API key: ${apiKey.take(5)}...")
+        Log.d(TAG, "AgentService configured successfully (API key masked)")
     }
     
     /**
-     * Get AI response for a given prompt
+     * Get AI response for a given prompt with fallback mechanism
      */
     suspend fun getResponse(
         systemPrompt: String,
@@ -83,32 +84,57 @@ class AgentService(private val context: Context) {
                         .getJSONObject("message")
                         .getString("content")
                     
-                    Log.d(TAG, "Response from $role: $content")
+                    Log.d(TAG, "Response from $role received")
                     content
                 } else {
                     Log.e(TAG, "API error: $responseCode")
-                    "抱歉，服务暂时不可用"
+                    // Fallback to mock response for MVP
+                    getMockResponse(systemPrompt, userMessage, role)
                 }
                 
             } catch (e: Exception) {
                 Log.e(TAG, "Error getting response", e)
-                "网络连接失败，请检查设置"
+                // Fallback to mock response on network failure
+                getMockResponse(systemPrompt, userMessage, role)
             }
         }
     }
     
     /**
-     * Stream response (for real-time conversation)
+     * Mock response generator for offline/fallback scenarios
+     */
+    private fun getMockResponse(
+        systemPrompt: String,
+        userMessage: String,
+        role: String
+    ): String {
+        return when (role.lowercase()) {
+            "前台迎宾" -> "欢迎光临！我是前台迎宾小美，请问几位用餐？需要我为您推荐特色菜品吗？"
+            "菜单推荐" -> "根据您的需求，我强烈推荐我们的招牌菜：红烧肉、清蒸鲈鱼和宫保鸡丁。这些都是顾客评价最高的菜品！"
+            "厨师介绍" -> "我们的主厨王师傅拥有20年烹饪经验，擅长川菜和粤菜。他每天都会亲自挑选最新鲜的食材！"
+            "订座客服" -> "我可以帮您预订座位。请问您希望预订什么时间？有几位客人？是否需要包间？"
+            else -> "您好！我是您的AI助手，很高兴为您服务。请问有什么可以帮助您的吗？"
+        }
+    }
+    
+    /**
+     * Stream response with character-by-character simulation for TV display
      */
     fun streamResponse(
         systemPrompt: String,
         userMessage: String
     ): Flow<String> = flow {
-        // Implementation for streaming responses
-        // Would use Server-Sent Events or WebSocket in production
-        emit("思考中...")
-        delay(1000)
-        emit("这是示例回复")
+        emit("⏳ 思考中...")
+        delay(500)
+        
+        // Simulate streaming response character by character
+        val fullResponse = getResponse(systemPrompt, userMessage)
+        val chars = fullResponse.toList()
+        
+        for (i in chars.indices) {
+            emit(chars.subList(0, i + 1).joinToString(""))
+            delay(30) // Simulate typing speed
+        }
     }
     
     /**

@@ -1,0 +1,81 @@
+{
+  "menu_items": [
+    {
+      "name": "宫保鸡丁",
+      "price": 38,
+      "category": "川菜",
+      "description": "经典川菜，鸡肉配花生米"
+    },
+    {
+      "name": "麻婆豆腐",
+      "price": 28,
+      "category": "川菜",
+      "description": "麻辣鲜香的经典豆腐菜"
+    },
+    {
+      "name": "虾饺",
+      "price": 45,
+      "category": "粤菜",
+      "description": "新鲜虾仁制作的传统点心"
+    },
+    {
+      "name": "烧鹅",
+      "price": 88,
+      "category": "粤菜",
+      "description": "脆皮烧鹅，口感鲜嫩"
+    },
+    {
+      "name": "鱼香肉丝",
+      "price": 35,
+      "category": "川菜",
+      "description": "酸甜辣口味的经典菜肴"
+    },
+    {
+      "name": "叉烧包",
+      "price": 25,
+      "category": "粤菜",
+      "description": "传统广式点心"
+    },
+    {
+      "name": "水煮鱼",
+      "price": 68,
+      "category": "川菜",
+      "description": "鲜嫩鱼片配红油麻辣汤底"
+    },
+    {
+      "name": "白切鸡",
+      "price": 58,
+      "category": "粤菜",
+      "description": "皮爽肉滑的经典粤菜"
+    },
+    {
+      "name": "回锅肉",
+      "price": 42,
+      "category": "川菜",
+      "description": "五花肉配蒜苗豆瓣酱"
+    },
+    {
+      "name": "蛋挞",
+      "price": 18,
+      "category": "粤菜",
+      "description": "酥脆外壳嫩滑蛋液"
+    }
+  ],
+  "chef": {
+    "name": "主厨张三",
+    "specialty": "川菜/粤菜",
+    "experience": "15年",
+    "description": "拥有15年烹饪经验的资深厨师，擅长川菜和粤菜，曾获得多项烹饪大奖。"
+  },
+  "booking_config": {
+    "open_hour": 10,
+    "close_hour": 22,
+    "default_availability_rate": 0.7,
+    "seat_options": [
+      2,
+      4,
+      6,
+      8
+    ]
+  }
+}
