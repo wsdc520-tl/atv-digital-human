@@ -123,9 +123,9 @@ fun MainScreen(
     var apiKey by rememberSaveable { mutableStateOf(initialApiKey) }
     var apiEndpoint by rememberSaveable { mutableStateOf(initialApiEndpoint) }
     var settingsSaved by rememberSaveable { mutableStateOf(false) }
+    val context = LocalContext.current
 
     // Voice input: Speech recognizer launcher
-    val context = LocalContext.current
     val speechLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
     ) { result ->
