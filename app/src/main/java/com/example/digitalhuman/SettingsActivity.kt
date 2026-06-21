@@ -113,7 +113,9 @@ fun SettingsScreen() {
                 // Save to SharedPreferences
                 val prefs = context.getSharedPreferences("app_prefs", android.content.Context.MODE_PRIVATE)
                 prefs.edit().apply {
-                    putString("api_key", apiKey)
+                    // Encrypt API key before storing
+                    val encryptedApiKey = CryptoUtils.encrypt(context, apiKey)
+                    putString("api_key", encryptedApiKey ?: apiKey)
                     putString("api_url", apiUrl)
                     putString("model_name", modelName)
                     putFloat("temperature", temperature)
