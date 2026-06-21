@@ -1,0 +1,28 @@
+{
+    "roles": [
+        {
+            "id": "receptionist",
+            "name": "前台迎宾",
+            "avatar_url": "assets/models/receptionist.png",
+            "greeting": "欢迎光临！我是前台迎宾员，很高兴为您服务。"
+        },
+        {
+            "id": "waiter",
+            "name": "菜单推荐",
+            "avatar_url": "assets/models/waiter.png",
+            "greeting": "您好！我是菜单推荐员，让我为您推荐今日特色菜品。"
+        },
+        {
+            "id": "chef",
+            "name": "厨师介绍",
+            "avatar_url": "assets/models/chef.png",
+            "greeting": "欢迎来到我的厨房！我是主厨，让我分享美食的秘密。"
+        },
+        {
+            "id": "booking",
+            "name": "订座客服",
+            "avatar_url": "assets/models/booking.png",
+            "greeting": "您好！我是订座客服，随时为您安排舒适的用餐体验。"
+        }
+    ]
+}
