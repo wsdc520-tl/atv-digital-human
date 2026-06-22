@@ -12,6 +12,9 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.focusGroup
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -27,6 +30,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
@@ -34,6 +40,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
 import com.digitalhuman.atv.ui.theme.DigitalHumanATVTheme
 
 private const val TAG = "MainActivity"
@@ -127,6 +134,29 @@ fun MainScreen(
     var settingsSaved by rememberSaveable { mutableStateOf(false) }
     val context = LocalContext.current
 
+    // === TV D-pad Focus Management ===
+    val settingsBtnFocus = remember { FocusRequester() }
+    val apiKeyFieldFocus = remember { FocusRequester() }
+    val apiEndpointFieldFocus = remember { FocusRequester() }
+    val saveBtnFocus = remember { FocusRequester() }
+    val cancelBtnFocus = remember { FocusRequester() }
+    val inputFieldFocus = remember { FocusRequester() }
+    val voiceBtnFocus = remember { FocusRequester() }
+    val sendBtnFocus = remember { FocusRequester() }
+
+    // Track focused item for TV visual indication
+    var focusedItemId by remember { mutableStateOf("") }
+
+    // Auto-focus first focusable element on launch
+    LaunchedEffect(Unit) {
+        if (apiKey.isBlank()) {
+            // No API key -> auto-focus settings button
+            settingsBtnFocus.requestFocus()
+        } else {
+            inputFieldFocus.requestFocus()
+        }
+    }
+
     // Voice input: Speech recognizer launcher
     val speechLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
@@ -184,12 +214,24 @@ fun MainScreen(
                 color = MaterialTheme.colorScheme.primary
             )
             IconButton(
-                onClick = { showSettings = !showSettings }
+                onClick = { showSettings = !showSettings },
+                modifier = Modifier
+                    .focusRequester(settingsBtnFocus)
+                    .focusable()
+                    .onFocusChanged { state ->
+                        if (state.isFocused) focusedItemId = "settings"
+                    }
+                    .then(
+                        if (focusedItemId == "settings") Modifier.background(
+                            MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
+                            shape = MaterialTheme.shapes.small
+                        ) else Modifier
+                    )
             ) {
                 Icon(
                     imageVector = Icons.Default.Settings,
                     contentDescription = "Settings",
-                    tint = MaterialTheme.colorScheme.onSurface
+                    tint = if (focusedItemId == "settings") MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
                 )
             }
         }
@@ -217,7 +259,13 @@ fun MainScreen(
                         value = apiKey,
                         onValueChange = { apiKey = it },
                         label = { Text("API Key") },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .focusRequester(apiKeyFieldFocus)
+                            .focusable()
+                            .onFocusEvent { focusState ->
+                                if (focusState.isFocused) isSettingsFocused = true
+                            },
                         singleLine = true,
                         textStyle = TextStyle(fontSize = 16.sp)
                     )
@@ -227,7 +275,13 @@ fun MainScreen(
                         value = apiEndpoint,
                         onValueChange = { apiEndpoint = it },
                         label = { Text("API Endpoint") },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .focusRequester(apiEndpointFieldFocus)
+                            .focusable()
+                            .onFocusEvent { focusState ->
+                                if (focusState.isFocused) isSettingsFocused = true
+                            },
                         singleLine = true,
                         textStyle = TextStyle(fontSize = 16.sp)
                     )
@@ -248,14 +302,20 @@ fun MainScreen(
                                     .apply()
                                 settingsSaved = true
                             },
-                            modifier = Modifier.padding(end = 8.dp)
-                        ) {
+                            modifier = Modifier
+                                .padding(end = 8.dp)
+                                .focusRequester(saveBtnFocus)
+                                .focusable()
+                                                ) {
                             Text("Save", fontSize = 16.sp)
                         }
                         OutlinedButton(
                             onClick = { showSettings = false },
-                            modifier = Modifier.padding(end = 8.dp)
-                        ) {
+                            modifier = Modifier
+                                .padding(end = 8.dp)
+                                .focusRequester(cancelBtnFocus)
+                                .focusable()
+                                                ) {
                             Text("Cancel", fontSize = 16.sp)
                         }
                     }
@@ -397,7 +457,12 @@ fun MainScreen(
                 onValueChange = { userInput = it },
                 modifier = Modifier
                     .weight(1f)
-                    .height(48.dp),
+                    .height(48.dp)
+                    .focusRequester(inputFieldFocus)
+                    .focusable()
+                    .onFocusChanged { state ->
+                        if (state.isFocused) focusedItemId = "input"
+                    },
                 decorationBox = { innerTextField ->
                     OutlinedTextField(
                         value = userInput,
@@ -427,7 +492,10 @@ fun MainScreen(
                         permissionLauncher.launch(android.Manifest.permission.RECORD_AUDIO)
                     }
                 },
-                modifier = Modifier.height(48.dp),
+                modifier = Modifier
+                    .height(48.dp)
+                    .focusRequester(voiceBtnFocus)
+                    .focusable(),
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary)
             ) {
                 Text("🎤", fontSize = 20.sp)
@@ -455,7 +523,10 @@ fun MainScreen(
                         isLoading = false
                     }
                 },
-                modifier = Modifier.height(48.dp)
+                modifier = Modifier
+                    .height(48.dp)
+                    .focusRequester(sendBtnFocus)
+                    .focusable()
             ) {
                 Text("➤", fontSize = 20.sp)
                 Text("Send", fontSize = 16.sp)
@@ -555,7 +626,12 @@ fun AgentRoleButton(
 ) {
     Button(
         onClick = onClick,
-        modifier = Modifier.padding(horizontal = 4.dp),
+        modifier = Modifier
+            .padding(horizontal = 4.dp)
+            .focusable()
+            .onFocusChanged { state ->
+                // Trigger visual feedback for role buttons
+            },
         colors = ButtonDefaults.buttonColors(
             containerColor = if (isSelected) role.color else MaterialTheme.colorScheme.surfaceVariant,
             contentColor = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurface
