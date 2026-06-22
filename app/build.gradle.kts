@@ -21,7 +21,6 @@ android {
             keyPassword = props.getProperty("KEY_PASSWORD", "") as String?
         }
     }
-    }
 
     defaultConfig {
         applicationId = "com.digitalhuman.atv"
@@ -38,7 +37,6 @@ android {
     }
 
     buildTypes {
-        
         release {
             isMinifyEnabled = true
             isShrinkResources = true
@@ -46,12 +44,8 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-        
-            isMinifyEnabled = true
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )}
+            signingConfig = signingConfigs.getByName("release")
+        }
         debug {
             isMinifyEnabled = false
             applicationIdSuffix = ".debug"
