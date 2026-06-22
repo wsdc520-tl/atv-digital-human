@@ -68,6 +68,16 @@
     <meta-data
         android:name="android.content.PRIVACY_POLICY_URL"
         android:value="https://github.com/nicholasgasior/atv-digital-human/blob/master/PRIVACY_POLICY.md" />
-    </application>
+    
+    <!-- TV Hardware Support -->
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.farfuture"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.type.tv"
+        android:required="true" /></application>
 
 </manifest>

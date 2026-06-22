@@ -34,3 +34,9 @@
 -keepclassmembers class * {
     @androidx.compose.runtime.Composable *;
 }
+
+# Keep JSON serialization classes
+-keepclassmembers class com.digitalhuman.agents.** {
+    <fields>;
+}
+-keep class com.digitalhuman.agents.** { *; }
