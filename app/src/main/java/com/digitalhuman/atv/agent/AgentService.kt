@@ -172,16 +172,22 @@ class AgentService(private val context: Context) {
     private var retryCount = 0
     private val maxRetries = 3
     
-    private suspend fun callApiWithRetry(request: AgentRequest): AgentResponse {
-        return retry(maxAttempts = maxRetries, delay = 1000) {
-            try {
-                retryCount = 0
-                apiClient.executeRequest(request)
-            } catch (e: Exception) {
-                retryCount++
-                Log.w(TAG, "API call failed, attempt $retryCount/$maxRetries")
-                throw e
+    private suspend fun callApiWithRetry(systemPrompt: String, userMessage: String): String {
+        return coroutineScope {
+            repeat(maxRetries) { attempt ->
+                try {
+                    retryCount = 0
+                    val response = buildAiRequest(systemPrompt, userMessage)
+                    if (response.isNotEmpty()) return@coroutineScope response
+                    retryCount++
+                    Log.w(TAG, "API call returned empty, attempt $retryCount/$maxRetries")
+                } catch (e: Exception) {
+                    retryCount++
+                    Log.w(TAG, "API call failed, attempt $retryCount/$maxRetries: ${e.message}")
+                    if (attempt == maxRetries - 1) throw e
+                }
             }
+            "Error: Failed to get response after $maxRetries attempts"
         }
     }
     

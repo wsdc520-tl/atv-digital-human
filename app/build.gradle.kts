@@ -4,21 +4,28 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// Read keystore config from local.properties using Gradle's own file API
+val localPropsFile = rootProject.file("local.properties")
+val localProps = mutableMapOf<String, String>()
+if (localPropsFile.exists()) {
+    localPropsFile.forEachLine { line ->
+        val idx = line.indexOf('=')
+        if (idx > 0) {
+            localProps[line.substring(0, idx).trim()] = line.substring(idx + 1).trim()
+        }
+    }
+}
+
 android {
     namespace = "com.digitalhuman.atv"
     compileSdk = 35
 
     signingConfigs {
         create("release") {
-            val props = java.util.Properties()
-            val propsFile = rootProject.file("local.properties")
-            if (propsFile.exists()) {
-                props.load(propsFile.inputStream())
-            }
-            storeFile = file(props.getProperty("KEYSTORE_FILE", "keystore/release.jks"))
-            storePassword = props.getProperty("KEYSTORE_PASSWORD", "") as String?
-            keyAlias = props.getProperty("KEY_ALIAS", "release") as String?
-            keyPassword = props.getProperty("KEY_PASSWORD", "") as String?
+            storeFile = file(localProps["KEYSTORE_FILE"] ?: "keystore/release.jks")
+            storePassword = localProps["KEYSTORE_PASSWORD"] ?: ""
+            keyAlias = localProps["KEY_ALIAS"] ?: "release"
+            keyPassword = localProps["KEY_PASSWORD"] ?: ""
         }
     }
 

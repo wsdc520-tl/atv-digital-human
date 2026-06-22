@@ -703,10 +703,11 @@ enum class AgentRole(
     }
     
     private fun showErrorDialog(message: String) {
-        AlertDialog.Builder(this)
+        android.app.AlertDialog.Builder(this)
             .setTitle("Error")
             .setMessage(message)
             .setPositiveButton("OK") { dialog, _ -> dialog.dismiss() }
+            .create()
             .show()
     }
     

@@ -1,8 +1,10 @@
 package com.digitalhuman.atv.ui
 
+import android.animation.ValueAnimator
 import android.os.Bundle
 import android.util.Log
 import android.view.ViewGroup
+import android.view.animation.LinearInterpolator
 import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
 import android.webkit.WebView
