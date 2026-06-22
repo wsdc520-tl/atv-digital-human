@@ -263,7 +263,7 @@ fun MainScreen(
                             .fillMaxWidth()
                             .focusRequester(apiKeyFieldFocus)
                             .focusable()
-                            .onFocusEvent { focusState ->
+                            .onFocusChanged { focusState ->
                                 if (focusState.isFocused) isSettingsFocused = true
                             },
                         singleLine = true,
@@ -279,7 +279,7 @@ fun MainScreen(
                             .fillMaxWidth()
                             .focusRequester(apiEndpointFieldFocus)
                             .focusable()
-                            .onFocusEvent { focusState ->
+                            .onFocusChanged { focusState ->
                                 if (focusState.isFocused) isSettingsFocused = true
                             },
                         singleLine = true,
