@@ -57,12 +57,7 @@
             android:exported="false"
             android:label="设置" />
         
-        <!-- 3D Model Viewer Activity -->
-        <activity
-            android:name=".ui.ModelViewerActivity"
-            android:exported="false"
-            android:label="3D模型查看器"
-            android:screenOrientation="landscape" />
+        <!-- 3D Model Viewer Activity - REMOVED: ModelViewerActivity.kt deleted due to unresolved R.id.model_view dependency -->
     <!-- Privacy Policy and Terms of Service URLs for Play Store compliance -->
     <meta-data
         android:name="com.digitalhuman.atv.privacy_policy_url"

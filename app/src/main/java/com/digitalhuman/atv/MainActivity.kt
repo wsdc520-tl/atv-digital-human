@@ -694,24 +694,23 @@ enum class AgentRole(
         color = Color(0xFFFFD700),
         systemPrompt = "你是订座客服，帮助客人预订座位和处理特殊需求。"
     );
+}
 
+// Error Handling Implementation (moved out of enum class)
+private fun handleApiError(context: android.content.Context, exception: Exception) {
+    Log.e(TAG, "API Error: ${exception.message}", exception)
+    showErrorDialog(context, "Connection failed. Please check your API key and internet connection.")
+}
 
-    // Error Handling Implementation
-    private fun handleApiError(exception: Exception) {
-        Log.e(TAG, "API Error: ${exception.message}", exception)
-        showErrorDialog("Connection failed. Please check your API key and internet connection.")
-    }
-    
-    private fun showErrorDialog(message: String) {
-        android.app.AlertDialog.Builder(this)
-            .setTitle("Error")
-            .setMessage(message)
-            .setPositiveButton("OK") { dialog, _ -> dialog.dismiss() }
-            .create()
-            .show()
-    }
-    
-    private fun validateApiKey(key: String): Boolean {
-        return key.isNotEmpty() && key.length >= 16
-    }
+private fun showErrorDialog(context: android.content.Context, message: String) {
+    android.app.AlertDialog.Builder(context)
+        .setTitle("Error")
+        .setMessage(message)
+        .setPositiveButton("OK") { dialog, _ -> dialog.dismiss() }
+        .create()
+        .show()
+}
+
+private fun validateApiKey(key: String): Boolean {
+    return key.isNotEmpty() && key.length >= 16
 }

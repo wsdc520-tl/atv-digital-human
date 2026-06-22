@@ -133,7 +133,7 @@ fun SettingsScreen() {
     }
 
     // Enhanced Validation
-    private fun validateSettings(): Boolean {
+    fun validateSettings(): Boolean {
         val apiKey = apiKey
         if (apiKey.length < 16) {
             Toast.makeText(context, "API Key must be at least 16 characters", Toast.LENGTH_SHORT).show()

@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
+import org.json.JSONArray
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
@@ -193,5 +194,51 @@ class AgentService(private val context: Context) {
     
     private fun resetRetryCount() {
         retryCount = 0
+    }
+    
+    /**
+     * Build AI request payload and execute API call
+     */
+    private suspend fun buildAiRequest(systemPrompt: String, userMessage: String): String {
+        return withContext(Dispatchers.IO) {
+            val url = URL("$baseUrl/chat")
+            val connection = url.openConnection() as HttpURLConnection
+            connection.requestMethod = "POST"
+            connection.setRequestProperty("Content-Type", "application/json")
+            connection.setRequestProperty("Authorization", "Bearer $apiKey")
+            connection.doOutput = true
+            
+            val requestBody = JSONObject().apply {
+                put("model", "default")
+                put("messages", JSONArray().apply {
+                    put(JSONObject().apply {
+                        put("role", "system")
+                        put("content", systemPrompt.take(MAX_INPUT_LENGTH))
+                    })
+                    put(JSONObject().apply {
+                        put("role", "user")
+                        put("content", userMessage.take(MAX_INPUT_LENGTH))
+                    })
+                })
+                put("temperature", 0.7)
+                put("max_tokens", 1000)
+            }.toString()
+            
+            connection.outputStream.use { it.write(requestBody.toByteArray()) }
+            
+            val responseCode = connection.responseCode
+            if (responseCode == HttpURLConnection.HTTP_OK) {
+                val response = connection.inputStream.bufferedReader().readText()
+                val jsonResponse = JSONObject(response)
+                val content = jsonResponse
+                    .getJSONObject("choices")
+                    .getJSONObject("message")
+                    .getString("content")
+                content
+            } else {
+                Log.e(TAG, "API error: $responseCode")
+                ""
+            }
+        }
     }
 }
