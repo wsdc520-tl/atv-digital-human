@@ -1,0 +1,111 @@
+{
+  "scenarios": [
+    {
+      "id": "welcome_flow",
+      "name": "欢迎流程",
+      "description": "顾客进店时的完整欢迎体验",
+      "steps": [
+        {
+          "step": 1,
+          "agent": "receptionist",
+          "action": "welcome",
+          "dialogue": "欢迎光临{restaurant_name}！请问几位用餐？",
+          "conditions": [
+            "customer_approach",
+            "time_check"
+          ]
+        },
+        {
+          "step": 2,
+          "agent": "receptionist",
+          "action": "seating",
+          "dialogue": "这边请，我为您安排靠窗的位置。",
+          "conditions": [
+            "table_available"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu_recommendation",
+      "name": "菜单推荐",
+      "description": "基于顾客口味偏好的智能推荐",
+      "steps": [
+        {
+          "step": 1,
+          "agent": "waiter",
+          "action": "ask_preferences",
+          "dialogue": "请问您有什么口味偏好？喜欢辣的还是清淡的？",
+          "conditions": [
+            "customer_seated"
+          ]
+        },
+        {
+          "step": 2,
+          "agent": "waiter",
+          "action": "recommend",
+          "dialogue": "根据您的喜好，我强烈推荐我们的招牌{dish_name}。",
+          "conditions": [
+            "preference_received"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cooking_showcase",
+      "name": "烹饪展示",
+      "description": "主厨介绍特色菜品的制作过程",
+      "steps": [
+        {
+          "step": 1,
+          "agent": "chef",
+          "action": "introduce",
+          "dialogue": "这道菜选用的是{ingredient}，经过{method}工艺制作。",
+          "conditions": [
+            "customer_interest"
+          ]
+        },
+        {
+          "step": 2,
+          "agent": "chef",
+          "action": "demonstrate",
+          "dialogue": "让我为您展示一下独特的烹饪技巧。",
+          "conditions": [
+            "demo_requested"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reservation_management",
+      "name": "订座管理",
+      "description": "完整的预约和座位管理服务",
+      "steps": [
+        {
+          "step": 1,
+          "agent": "reservation",
+          "action": "check_availability",
+          "dialogue": "让我查一下{date}的座位情况。",
+          "conditions": [
+            "booking_request"
+          ]
+        },
+        {
+          "step": 2,
+          "agent": "reservation",
+          "action": "confirm",
+          "dialogue": "已为您预订成功！{time}见。",
+          "conditions": [
+            "availability_confirmed"
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "restaurant_name": "未来餐厅",
+    "last_updated": "2026-06-22",
+    "total_scenarios": 4
+  }
+}
