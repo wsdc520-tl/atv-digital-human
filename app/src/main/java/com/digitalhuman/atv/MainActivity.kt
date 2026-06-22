@@ -264,7 +264,6 @@ fun MainScreen(
                             .focusRequester(apiKeyFieldFocus)
                             .focusable()
                             .onFocusChanged { focusState ->
-                                if (focusState.isFocused) isSettingsFocused = true
                             },
                         singleLine = true,
                         textStyle = TextStyle(fontSize = 16.sp)
@@ -280,7 +279,6 @@ fun MainScreen(
                             .focusRequester(apiEndpointFieldFocus)
                             .focusable()
                             .onFocusChanged { focusState ->
-                                if (focusState.isFocused) isSettingsFocused = true
                             },
                         singleLine = true,
                         textStyle = TextStyle(fontSize = 16.sp)
