@@ -42,8 +42,8 @@ class ConversationFragment : Fragment() {
     private var messageAdapter: ArrayAdapter<String>? = null
     private var agentService: AgentService? = null
     
-    /** Current role prompt - configurable, not hardcoded */
-    var currentRolePrompt: String = "你是餐厅的智能助手，友好地回答客人的问题。"
+    /** Current role prompt - loaded from assets via AgentRole, configurable */
+    var currentRolePrompt: String = AgentRole.WELCOME.systemPrompt
     
     /** Guard: only one API call at a time */
     private var pendingJob: Job? = null
@@ -168,6 +168,15 @@ class ConversationFragment : Fragment() {
     private fun loadDefaultRole() {
         statusTextView.text = "加载角色配置..."
         addMessage("系统: 欢迎使用ATV数字人应用！请选择一个角色开始对话。")
+    }
+    
+    /** Update role prompt when user switches roles */
+    fun updateRole(role: AgentRole) {
+        try {
+            currentRolePrompt = role.getEnrichedPrompt(requireContext())
+        } catch (e: Exception) {
+            currentRolePrompt = role.systemPrompt
+        }
     }
     
     override fun onDestroyView() {

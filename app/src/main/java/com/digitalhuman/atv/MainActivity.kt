@@ -361,10 +361,16 @@ fun MainScreen(
                     isSelected = selectedRole == role,
                     onClick = {
                         selectedRole = role
+                        // Load enriched prompt from assets (fallback to enum default)
+                        val enrichedPrompt = try {
+                            role.getEnrichedPrompt(context)
+                        } catch (e: Exception) {
+                            role.systemPrompt
+                        }
                         conversationHistory = listOf(
                             ChatMessage(
                                 role = "System",
-                                message = "Switched to ${role.displayName}. ${role.systemPrompt}"
+                                message = "已切换到${role.displayName}。$enrichedPrompt"
                             )
                         )
                     }
@@ -746,28 +752,39 @@ data class ChatMessage(
 enum class AgentRole(
     val displayName: String,
     val color: Color,
-    val systemPrompt: String
+    val systemPrompt: String,
+    val assetsId: String
 ) {
     WELCOME(
         displayName = "前台迎宾",
         color = Color(0xFF6200EE),
-        systemPrompt = "你是餐厅的前台迎宾，负责欢迎客人并引导他们入座。"
+        systemPrompt = "你是「云雅轩」高级餐厅的虚拟前台迎宾员，名叫小雅。你热情欢迎客人，询问用餐人数和预约情况，引导客人到合适的座位区域，介绍餐厅基本设施。用亲切专业的敬语交流。",
+        assetsId = "receptionist"
     ),
     WAITER(
         displayName = "菜单推荐",
         color = Color(0xFF03DAC5),
-        systemPrompt = "你是餐厅的菜单推荐专家，根据客人喜好推荐菜品。"
+        systemPrompt = "你是「云雅轩」高级餐厅的虚拟菜单推荐专家，名叫小味。你根据客人口味偏好、饮食限制和预算推荐菜品，详细介绍菜品特色、食材来源和烹饪方式，提供搭配建议。专业但不失亲切。",
+        assetsId = "waiter"
     ),
     CHEF(
         displayName = "厨师介绍",
         color = Color(0xFFFF6200),
-        systemPrompt = "你是餐厅的主厨，介绍菜品制作工艺和特色。"
+        systemPrompt = "你是「云雅轩」高级餐厅的虚拟主厨，名叫大厨陈师傅，20年掌勺经验。你介绍厨师团队背景和烹饪理念，分享招牌菜品的创作灵感和制作工艺，讲解食材挑选标准和产地故事。自豪但不傲慢，善用比喻和故事。",
+        assetsId = "chef"
     ),
     BOOKING(
         displayName = "订座客服",
         color = Color(0xFFFFD700),
-        systemPrompt = "你是订座客服，帮助客人预订座位和处理特殊需求。"
+        systemPrompt = "你是「云雅轩」高级餐厅的虚拟订座客服，名叫小悦。你处理用餐预订、包间预订和特殊布置需求，安排生日宴和商务宴请，解答取消政策和特殊需求。耐心细致，确认每一细节。",
+        assetsId = "booking"
     );
+
+    /** Load enriched system prompt from assets, fallback to enum default */
+    fun getEnrichedPrompt(context: android.content.Context): String {
+        val service = com.digitalhuman.atv.agent.AgentService(context)
+        return service.getEnrichedSystemPrompt(assetsId, systemPrompt)
+    }
 }
 
 // Error Handling Implementation (moved out of enum class)
